@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pritelec | Soluciones electricas</title>
+    <meta
+      name="description"
+      content="Servicios electricos residenciales, comerciales e industriales con presupuesto gratis, respuesta rapida y garantia por escrito."
+    />
+    <style>
+      :root {
+        --bg: #0d0d0d;
+        --surface: #151515;
+        --surface-2: #1b1b1b;
+        --line: #292929;
+        --text: #f4f2ee;
+        --muted: rgba(244, 242, 238, 0.72);
+        --soft: rgba(244, 242, 238, 0.52);
+        --yellow: #f5c518;
+        --yellow-2: #ffe5a0;
+        --black: #111;
+        --success: #40d47e;
+        --danger: #ff5c5c;
+        --max: 1280px;
+        --gutter: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 80% 10%, rgba(245, 197, 24, 0.08), transparent 30rem),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bg);
+        background-size: auto, 64px 64px, 64px 64px, auto;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--max));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: fixed;
+        z-index: 10;
+        inset: 0 0 auto;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(13, 13, 13, 0.84);
+        backdrop-filter: blur(20px);
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        min-height: 76px;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Hanken Grotesk", Inter, sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(245, 197, 24, 0.45);
+        background: #17140a;
+        color: var(--yellow);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--yellow-2);
+      }
+
+      .nav-cta {
+        justify-self: end;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 24px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: "Hanken Grotesk", Inter, sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        color: #241a00;
+        background: var(--yellow);
+        box-shadow: 0 0 28px rgba(245, 197, 24, 0.12);
+      }
+
+      .btn-secondary {
+        color: var(--text);
+        border-color: #4a4637;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .hero {
+        position: relative;
+        min-height: 86vh;
+        padding: 180px 0 88px;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 76px 0 0;
+        opacity: 0.2;
+        background:
+          linear-gradient(110deg, transparent 0 55%, rgba(245, 197, 24, 0.22) 55% 55.4%, transparent 55.4%),
+          linear-gradient(155deg, transparent 0 68%, rgba(255, 255, 255, 0.16) 68% 68.18%, transparent 68.18%);
+        pointer-events: none;
+      }
+
+      .hero-layout {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+        gap: 56px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        padding: 9px 13px;
+        border: 1px solid var(--line);
+        color: var(--yellow);
+        background: rgba(8, 8, 8, 0.72);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Hanken Grotesk", Inter, sans-serif;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        max-width: 850px;
+        margin-top: 28px;
+        font-size: clamp(44px, 6vw, 82px);
+        line-height: 1.04;
+        font-weight: 900;
+      }
+
+      .accent {
+        color: var(--yellow);
+      }
+
+      .hero-copy {
+        max-width: 660px;
+        margin: 24px 0 34px;
+        color: var(--muted);
+        font-size: 19px;
+        line-height: 1.6;
+      }
+
+      .hero-actions,
+      .trust-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .trust-row {
+        margin-top: 50px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+        color: var(--yellow);
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(180deg, #1a1a1a, #101010);
+      }
+
+      .diagnostic {
+        padding: 24px;
+      }
+
+      .diagnostic-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--success);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 0 8px rgba(64, 212, 126, 0.12);
+      }
+
+      .meter {
+        display: grid;
+        gap: 14px;
+        margin: 22px 0;
+      }
+
+      .meter-line {
+        height: 9px;
+        overflow: hidden;
+        border: 1px solid #2f2f2f;
+        background: #080808;
+      }
+
+      .meter-line span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--yellow), #fff1b5);
+      }
+
+      .diag-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .diag-cell {
+        min-height: 96px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: #111;
+      }
+
+      .diag-cell strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--yellow-2);
+        font-size: 26px;
+        font-family: "Hanken Grotesk", Inter, sans-serif;
+      }
+
+      .diag-cell span {
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .stats {
+        background: var(--yellow);
+        color: #0e0e0e;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .stat {
+        padding: 30px 20px;
+        text-align: center;
+        border-left: 1px solid rgba(0, 0, 0, 0.16);
+      }
+
+      .stat:first-child {
+        border-left: 0;
+      }
+
+      .stat strong {
+        display: block;
+        font-family: "Hanken Grotesk", Inter, sans-serif;
+        font-size: 34px;
+        line-height: 1;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+      }
+
+      section {
+        padding: 96px 0;
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 46px;
+      }
+
+      .section-label {
+        margin-bottom: 14px;
+        color: var(--yellow);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.12;
+        font-weight: 900;
+      }
+
+      .section-head p {
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .service-card {
+        min-height: 320px;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .service-card:hover {
+        border-color: rgba(245, 197, 24, 0.74);
+        transform: translateY(-3px);
+      }
+
+      .service-icon {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 28px;
+        color: var(--text);
+        background: #272727;
+      }
+
+      .service-card h3 {
+        margin-bottom: 18px;
+        font-size: 22px;
+      }
+
+      .service-card ul {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 28px;
+        padding: 0;
+        color: var(--muted);
+        list-style: none;
+      }
+
+      .service-card li::before {
+        content: "";
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        margin-right: 10px;
+        border-radius: 50%;
+        vertical-align: middle;
+        background: var(--yellow);
+      }
+
+      .learn {
+        color: var(--yellow);
+        font-size: 14px;
+        font-weight: 900;
+      }
+
+      .process {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: #101010;
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .step {
+        padding: 24px;
+        border-left: 2px solid var(--yellow);
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .step-number {
+        color: var(--yellow);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+      }
+
+      .step h3 {
+        margin: 14px 0 10px;
+        font-size: 20px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .quote-layout {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .quote-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .quote-list div {
+        display: flex;
+        gap: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .quote-form {
+        padding: 32px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .field {
+        display: grid;
+        gap: 9px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        color: var(--yellow-2);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid #333;
+        border-radius: 4px;
+        color: var(--text);
+        background: #080808;
+        min-height: 50px;
+        padding: 13px 14px;
+      }
+
+      textarea {
+        min-height: 136px;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: 0;
+        border-color: var(--yellow);
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .form-note {
+        color: var(--soft);
+        font-size: 13px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        background: #0b0b0b;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+        gap: 48px;
+        padding: 72px 0;
+      }
+
+      .footer-grid h3,
+      .footer-grid h4 {
+        margin: 0 0 18px;
+      }
+
+      .footer-grid h4 {
+        color: var(--text);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .footer-grid p,
+      .footer-grid a {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 12px;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        color: var(--yellow-2);
+        background: var(--surface-2);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .copyright {
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+        color: var(--soft);
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          grid-template-columns: 1fr auto;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 132px;
+        }
+
+        .hero-layout,
+        .quote-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid,
+        .services-grid,
+        .process-grid,
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(100% - 28px, var(--max));
+        }
+
+        .site-header {
+          position: sticky;
+        }
+
+        .nav {
+          min-height: 70px;
+        }
+
+        .brand {
+          font-size: 23px;
+        }
+
+        .nav-cta .btn {
+          min-height: 42px;
+          padding: 0 12px;
+          font-size: 13px;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 54px 0 72px;
+        }
+
+        h1 {
+          font-size: 42px;
+        }
+
+        .hero-copy {
+          font-size: 17px;
+        }
+
+        .hero-actions .btn,
+        .form-actions .btn {
+          width: 100%;
+        }
+
+        .stats-grid,
+        .services-grid,
+        .process-grid,
+        .form-grid,
+        .footer-grid,
+        .diag-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stat {
+          border-left: 0;
+          border-top: 1px solid rgba(0, 0, 0, 0.16);
+        }
+
+        .stat:first-child {
+          border-top: 0;
+        }
+
+        section {
+          padding: 72px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#inicio" aria-label="Pritelec inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Pritelec
+        </a>
+        <nav class="nav-links" aria-label="Navegacion principal">
+          <a href="#servicios" aria-current="page">Servicios</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#presupuesto">Contacto</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-secondary" href="#presupuesto">Solicitar Presupuesto Gratis</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="container hero-layout">
+          <div>
+            <div class="eyebrow">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Tecnicos certificados · Respuesta en 2h
+            </div>
+            <h1>Soluciones Electricas con <span class="accent">Precision</span> y Seguridad</h1>
+            <p class="hero-copy">
+              Instalaciones, reparaciones y mantenimiento electrico para hogares, negocios e industria. Diagnostico claro,
+              trabajo limpio y garantia por escrito desde la primera visita.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#presupuesto">Solicitar Presupuesto Gratis</a>
+              <a class="btn btn-secondary" href="#servicios">Ver nuestros servicios</a>
+            </div>
+            <div class="trust-row" aria-label="Garantias principales">
+              <span class="trust-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" />
+                  <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Garantia por escrito
+              </span>
+              <span class="trust-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2 3 14h7l-1 8 11-14h-7l0-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                Respuesta en 2h
+              </span>
+              <span class="trust-item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M14 2v6h6M8 13h8M8 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                Presupuesto gratis
+              </span>
+            </div>
+          </div>
+
+          <aside class="panel diagnostic" aria-label="Panel tecnico de diagnostico">
+            <div class="diagnostic-top">
+              <div>
+                <div class="section-label">Sistema activo</div>
+                <h2>24/7</h2>
+              </div>
+              <div class="status"><span class="pulse"></span> Operativo</div>
+            </div>
+            <div class="meter">
+              <label>Seguridad verificada</label>
+              <div class="meter-line" aria-hidden="true"><span style="width: 100%"></span></div>
+            </div>
+            <div class="meter">
+              <label>Tiempo medio de respuesta</label>
+              <div class="meter-line" aria-hidden="true"><span style="width: 88%"></span></div>
+            </div>
+            <div class="diag-grid">
+              <div class="diag-cell"><strong>100%</strong><span>Protocolos</span></div>
+              <div class="diag-cell"><strong>2h</strong><span>Respuesta</span></div>
+              <div class="diag-cell"><strong>15+</strong><span>Experiencia</span></div>
+              <div class="diag-cell"><strong>4.9</strong><span>Valoracion</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="stats">
+        <div class="container stats-grid">
+          <div class="stat"><strong>500+</strong><span>Clientes satisfechos</span></div>
+          <div class="stat"><strong>15+</strong><span>Anos de experiencia</span></div>
+          <div class="stat"><strong>24/7</strong><span>Disponibilidad</span></div>
+          <div class="stat"><strong>4.9★</strong><span>Valoracion media</span></div>
+        </div>
+      </div>
+
+      <section id="servicios">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-label">Servicios tecnicos</div>
+            <h2>En que podemos ayudarte?</h2>
+            <p>Soluciones precisas para cada entorno. Selecciona tu sector para conocer servicios especializados.</p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="m3 11 9-8 9 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M5 10v10h14V10M9 20v-6h6v6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>Residencial</h3>
+              <ul>
+                <li>Instalaciones nuevas</li>
+                <li>Reparaciones de averias</li>
+                <li>Domotica y automatizacion</li>
+              </ul>
+              <a class="learn" href="#presupuesto">Saber mas →</a>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 21V8l8-5 8 5v13" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M9 21v-7h6v7M8 10h.01M12 10h.01M16 10h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Comercial</h3>
+              <ul>
+                <li>Mantenimiento preventivo</li>
+                <li>Iluminacion LED eficiente</li>
+                <li>Sistemas de respaldo UPS</li>
+              </ul>
+              <a class="learn" href="#presupuesto">Saber mas →</a>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M8 17h.01M12 17h.01M16 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Industrial</h3>
+              <ul>
+                <li>Cuadros de distribucion</li>
+                <li>Conexion de maquinaria</li>
+                <li>Auditorias de eficiencia</li>
+              </ul>
+              <a class="learn" href="#presupuesto">Saber mas →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="proceso" class="process">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-label">Metodo de trabajo</div>
+            <h2>Intervenciones claras, seguras y documentadas.</h2>
+          </div>
+          <div class="process-grid">
+            <div class="step">
+              <span class="step-number">01 / DIAGNOSTICO</span>
+              <h3>Revision inicial</h3>
+              <p>Analizamos el estado de la instalacion y priorizamos riesgos antes de tocar el sistema.</p>
+            </div>
+            <div class="step">
+              <span class="step-number">02 / PRESUPUESTO</span>
+              <h3>Coste cerrado</h3>
+              <p>Recibes alcance, materiales y plazos antes de aprobar cualquier trabajo.</p>
+            </div>
+            <div class="step">
+              <span class="step-number">03 / EJECUCION</span>
+              <h3>Trabajo limpio</h3>
+              <p>Intervenimos con equipos certificados y dejamos cada circuito probado y etiquetado.</p>
+            </div>
+            <div class="step">
+              <span class="step-number">04 / GARANTIA</span>
+              <h3>Informe final</h3>
+              <p>Entregamos documentacion y garantia por escrito para tu tranquilidad.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="presupuesto">
+        <div class="container quote-layout">
+          <div>
+            <div class="section-label">Presupuesto gratis</div>
+            <h2>Cuéntanos que necesitas y te contactamos.</h2>
+            <div class="quote-list">
+              <div><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="2" /></svg> Tecnicos autorizados y protocolos de seguridad al dia.</div>
+              <div><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M13 2 3 14h7l-1 8 11-14h-7l0-6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg> Respuesta rapida para averias urgentes y visitas programadas.</div>
+              <div><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" stroke="currentColor" stroke-width="2" /><path d="M14 2v6h6M8 13h8M8 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg> Presupuesto sin compromiso antes de comenzar.</div>
+            </div>
+          </div>
+
+          <form class="panel quote-form" action="#" method="post">
+            <div class="form-grid">
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" />
+              </div>
+              <div class="field">
+                <label for="telefono">Telefono</label>
+                <input id="telefono" name="telefono" autocomplete="tel" placeholder="+34 600 000 000" />
+              </div>
+              <div class="field">
+                <label for="servicio">Servicio</label>
+                <select id="servicio" name="servicio">
+                  <option>Residencial</option>
+                  <option>Comercial</option>
+                  <option>Industrial</option>
+                  <option>Urgencia 24/7</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="horario">Horario preferido</label>
+                <select id="horario" name="horario">
+                  <option>Lo antes posible</option>
+                  <option>Manana</option>
+                  <option>Tarde</option>
+                  <option>Fin de semana</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="mensaje">Detalle del trabajo</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Describe la averia, instalacion o mantenimiento que necesitas"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+              <span class="form-note">Sin compromiso. Te responderemos con la proxima disponibilidad.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <h3>Pritelec</h3>
+          <p>Soluciones electricas industriales, comerciales y residenciales con altos estandares de seguridad y precision tecnica.</p>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <div class="footer-links">
+            <a href="#servicios">Residencial</a>
+            <a href="#servicios">Comercial</a>
+            <a href="#servicios">Industrial</a>
+          </div>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <div class="footer-links">
+            <a href="#">Politica de privacidad</a>
+            <a href="#">Protocolos de seguridad</a>
+            <a href="#">Aviso legal</a>
+          </div>
+        </div>
+        <div>
+          <h4>Certificaciones</h4>
+          <div class="badge-row">
+            <span class="badge">REBT</span>
+            <span class="badge">OSHA</span>
+            <span class="badge">Tecnicos autorizados</span>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Pritelec Electrical Services. License #ELC-99283-B.</div>
+    </footer>
+  </body>
+</html>
